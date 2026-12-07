@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History | CyberGuard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Scan History</h2>
+    <p>Review previously analyzed URLs, risk scores, and timestamps stored in SQLite.</p>
+  </div>
+  <button type="button" id="clearAllBtn" class="btn btn-danger">
+    <i data-lucide="trash-2" size="17"></i>
+    <span>Clear All History</span>
+  </button>
+</div>
+
+<section class="card mb-20">
+  <div class="input-group">
+    <input
+      type="text"
+      id="historySearch"
+      class="form-input"
+      placeholder="Search by URL or domain..."
+    >
+    <select id="riskFilter" class="form-select" aria-label="Filter by risk level">
+      <option value="">All Risk Levels</option>
+      <option value="High">High Risk</option>
+      <option value="Medium">Medium Risk</option>
+      <option value="Low">Low Risk</option>
+    </select>
+    <button type="button" id="refreshHistoryBtn" class="btn btn-secondary">
+      <i data-lucide="refresh-cw" size="16"></i>
+      <span>Refresh</span>
+    </button>
+  </div>
+  <div id="historyFeedback" class="alert alert-info hidden"></div>
+</section>
+
+<section class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>Domain</th>
+          <th>Score</th>
+          <th>Risk Level</th>
+          <th>Key Findings</th>
+          <th>Scanned At (UTC)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="historyTableBody">
+        <tr>
+          <td colspan="7" class="empty-state">Loading scan history...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
+

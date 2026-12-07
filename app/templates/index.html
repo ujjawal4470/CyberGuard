@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CyberGuard{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div>
+    <h2>CyberGuard Threat Detection Platform</h2>
+    <p>
+      Analyze suspicious URLs with Python security heuristics, evaluate password strength locally in your browser,
+      and monitor real-time scan telemetry stored in SQLite.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a href="{{ url_for('main.phishing_page') }}" class="btn btn-primary">
+      <i data-lucide="scan-search" size="18"></i>
+      <span>Scan a URL</span>
+    </a>
+    <a href="{{ url_for('main.password_page') }}" class="btn btn-secondary">
+      <i data-lucide="key-round" size="18"></i>
+      <span>Check Password</span>
+    </a>
+  </div>
+</section>
+
+<!-- KPI Cards (Real SQLite Metrics) -->
+<section class="grid-4">
+  <div class="card stat-card">
+    <div class="stat-top">
+      <span>Total URLs Analyzed</span>
+      <div class="stat-icon"><i data-lucide="activity" size="18"></i></div>
+    </div>
+    <div class="stat-value" id="statTotal">{{ stats.total_scans }}</div>
+    <div class="stat-sub">Stored in SQLite database</div>
+  </div>
+
+  <div class="card stat-card">
+    <div class="stat-top">
+      <span>Suspicious URLs</span>
+      <div class="stat-icon warn"><i data-lucide="alert-triangle" size="18"></i></div>
+    </div>
+    <div class="stat-value" id="statSuspicious">{{ stats.suspicious_count }}</div>
+    <div class="stat-sub">Medium + High risk heuristics</div>
+  </div>
+
+  <div class="card stat-card">
+    <div class="stat-top">
+      <span>Safe-Looking URLs</span>
+      <div class="stat-icon safe"><i data-lucide="shield-check" size="18"></i></div>
+    </div>
+    <div class="stat-value" id="statSafe">{{ stats.safe_looking_count }}</div>
+    <div class="stat-sub">Low structural risk score</div>
+  </div>
+
+  <div class="card stat-card">
+    <div class="stat-top">
+      <span>High-Risk Alerts</span>
+      <div class="stat-icon danger"><i data-lucide="shield-alert" size="18"></i></div>
+    </div>
+    <div class="stat-value" id="statHigh">{{ stats.high_count }}</div>
+    <div class="stat-sub">Score 55–100 (critical flags)</div>
+  </div>
+</section>
+
+<!-- Quick URL Scanner -->
+<section class="card mb-24">
+  <div class="card-header">
+    <h3 class="card-title"><i data-lucide="radar" size="18" color="#06b6d4"></i> Quick URL Threat Scan</h3>
+    <span class="badge badge-low">Static Heuristics Only</span>
+  </div>
+  <form id="quickScanForm" class="input-group">
+    <input
+      type="text"
+      id="quickUrlInput"
+      class="form-input mono"
+      placeholder="Enter a URL to inspect (e.g., https://example.com or http://192.168.1.50/login)"
+      required
+      maxlength="2048"
+    >
+    <button type="submit" class="btn btn-primary" id="quickScanBtn">
+      <i data-lucide="search" size="17"></i>
+      <span>Analyze URL</span>
+    </button>
+  </form>
+  <div id="quickScanError" class="alert alert-error hidden"></div>
+  <div id="quickScanResult" class="hidden mt-16">
+    <div class="finding-item">
+      <div>
+        <h4 id="quickResultUrl" class="mono"></h4>
+        <p id="quickResultSummary"></p>
+      </div>
+      <div class="flex-row">
+        <span id="quickResultBadge" class="badge"></span>
+        <a href="{{ url_for('main.phishing_page') }}" class="btn btn-secondary btn-sm">Full Analyzer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Charts -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="pie-chart" size="18" color="#06b6d4"></i> Risk Level Distribution</h3>
+    </div>
+    <div class="chart-box">
+      <canvas id="riskDistributionChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="bar-chart-3" size="18" color="#06b6d4"></i> Daily Scan Activity</h3>
+    </div>
+    <div class="chart-box">
+      <canvas id="scanTrendChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Scan History -->
+<section class="card">
+  <div class="card-header">
+    <h3 class="card-title"><i data-lucide="clock" size="18" color="#06b6d4"></i> Recent Scan History</h3>
+    <a href="{{ url_for('main.history_page') }}" class="btn btn-secondary btn-sm">View All History</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>Domain</th>
+          <th>Risk Score</th>
+          <th>Risk Level</th>
+          <th>Scanned At (UTC)</th>
+        </tr>
+      </thead>
+      <tbody id="recentScansBody">
+        {% if stats.recent_scans %}
+          {% for scan in stats.recent_scans %}
+          <tr>
+            <td class="url-cell mono" title="{{ scan.url }}">{{ scan.url }}</td>
+            <td class="mono">{{ scan.domain }}</td>
+            <td><strong>{{ scan.risk_score }}/100</strong></td>
+            <td>
+              <span class="badge badge-{{ scan.risk_level|lower }}">{{ scan.risk_level }}</span>
+            </td>
+            <td class="mono">{{ scan.scanned_at }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" class="empty-state">
+              No URLs scanned yet. Use the Quick URL Threat Scan above to run your first analysis.
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+

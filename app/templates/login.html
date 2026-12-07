@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | CyberGuard{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+  <div class="card-header">
+    <h2 class="card-title"><i data-lucide="log-in" size="18" color="#06b6d4"></i> Sign In to CyberGuard</h2>
+  </div>
+  <p class="text-sec-sm mb-16">
+    Sign in to manage and delete stored scan history records.
+  </p>
+
+  {% if error %}
+    <div class="alert alert-error mb-16 mt-0">{{ error }}</div>
+  {% endif %}
+
+  <form method="POST" action="{{ url_for('main.login_page') }}" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="form-field">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" class="form-input" required autocomplete="username">
+    </div>
+    <div class="form-field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary">Sign In</button>
+  </form>
+
+  <p class="text-sec-xs mt-16">
+    Need an account? <a href="{{ url_for('main.register_page') }}">Register here</a>
+  </p>
+</section>
+{% endblock %}
+

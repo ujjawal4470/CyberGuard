@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Cybersecurity Awareness | CyberGuard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Cybersecurity Awareness Hub</h2>
+    <p>Essential security principles to recognize phishing, strengthen credentials, and browse safely.</p>
+  </div>
+</div>
+
+<section class="grid-2">
+  <article class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="fish" size="18" color="#06b6d4"></i> Phishing Awareness</h3>
+      <span class="badge badge-high">High Priority</span>
+    </div>
+    <p class="text-sec-sm">
+      Phishing attacks trick users into revealing credentials or installing malware by impersonating trusted organizations.
+    </p>
+    <ul class="awareness-list">
+      <li><i data-lucide="check-circle-2" size="16" color="#06b6d4"></i> <span><strong>Inspect the registered domain:</strong> In <code>login.paypal.com.verify.tk</code>, the actual domain is <code>verify.tk</code>, not <code>paypal.com</code>.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#06b6d4"></i> <span><strong>Watch for urgency:</strong> Phishing emails often threaten account suspension within 24 hours.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#06b6d4"></i> <span><strong>Beware of raw IP links &amp; shorteners:</strong> Legitimate banks rarely send raw IP URLs like <code>http://192.168.x.x</code>.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#06b6d4"></i> <span><strong>HTTPS ≠ Safe:</strong> Attackers can obtain free SSL certificates; always verify the domain name.</span></li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="key-round" size="18" color="#10b981"></i> Password Security Tips</h3>
+      <span class="badge badge-low">Best Practices</span>
+    </div>
+    <p class="text-sec-sm">
+      Weak or reused passwords are one of the leading causes of account takeovers via credential stuffing.
+    </p>
+    <ul class="awareness-list">
+      <li><i data-lucide="check-circle-2" size="16" color="#10b981"></i> <span><strong>Length beats complexity:</strong> A 14+ character passphrase is far harder to brute-force than an 8-character complex password.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#10b981"></i> <span><strong>Never reuse passwords:</strong> Use a unique password for every account, managed by a reputable password manager.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#10b981"></i> <span><strong>Enable MFA:</strong> Multi-Factor Authentication (authenticator app or hardware key) blocks most password-only breaches.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#10b981"></i> <span><strong>Avoid predictable patterns:</strong> Skip keyboard walks (<code>qwerty</code>), years, and common substitutions (<code>P@ssw0rd</code>).</span></li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="globe-lock" size="18" color="#3b82f6"></i> Safe Browsing Practices</h3>
+      <span class="badge badge-medium">Daily Habits</span>
+    </div>
+    <ul class="awareness-list">
+      <li><i data-lucide="check-circle-2" size="16" color="#3b82f6"></i> <span><strong>Bookmark critical portals:</strong> Navigate to banking or university portals via saved bookmarks rather than email links.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#3b82f6"></i> <span><strong>Keep browsers &amp; OS updated:</strong> Security patches close zero-day vulnerabilities exploited by drive-by downloads.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#3b82f6"></i> <span><strong>Avoid public Wi-Fi for sensitive logins:</strong> Use a trusted mobile hotspot or encrypted VPN when on untrusted networks.</span></li>
+      <li><i data-lucide="check-circle-2" size="16" color="#3b82f6"></i> <span><strong>Verify file extensions:</strong> Watch out for double extensions like <code>invoice.pdf.exe</code>.</span></li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="code-2" size="18" color="#06b6d4"></i> Web Security Fundamentals</h3>
+      <span class="badge badge-low">Learning</span>
+    </div>
+    <p class="text-sec-sm">
+      How CyberGuard protects itself against common OWASP Top 10 web vulnerabilities:
+    </p>
+    <ul class="awareness-list">
+      <li><i data-lucide="shield" size="16" color="#06b6d4"></i> <span><strong>SQL Injection Prevention:</strong> All SQLite queries use parameterized placeholders (<code>?</code>) instead of string concatenation.</span></li>
+      <li><i data-lucide="shield" size="16" color="#06b6d4"></i> <span><strong>XSS Protection:</strong> Templates auto-escape output, JavaScript uses <code>textContent</code>, and a strict Content-Security-Policy (CSP) header is enforced.</span></li>
+      <li><i data-lucide="shield" size="16" color="#06b6d4"></i> <span><strong>CSRF Protection:</strong> State-changing API requests (<code>POST</code>, <code>DELETE</code>) validate a per-session cryptographic CSRF token.</span></li>
+    </ul>
+  </article>
+</section>
+{% endblock %}
+

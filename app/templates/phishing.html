@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Phishing URL Detector | CyberGuard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Phishing URL Detector</h2>
+    <p>Inspect URL structure for phishing indicators using Python security heuristics.</p>
+  </div>
+</div>
+
+<section class="card mb-24">
+  <div class="card-header">
+    <h3 class="card-title"><i data-lucide="scan-search" size="18" color="#06b6d4"></i> Analyze a URL</h3>
+  </div>
+
+  <form id="phishingForm" class="input-group">
+    <input
+      type="text"
+      id="urlInput"
+      class="form-input mono"
+      placeholder="https://example.com/account/login"
+      required
+      maxlength="2048"
+    >
+    <button type="submit" class="btn btn-primary" id="analyzeBtn">
+      <i data-lucide="shield-alert" size="17"></i>
+      <span>Run Heuristic Scan</span>
+    </button>
+  </form>
+
+  <div class="flex-wrap-gap mt-14">
+    <span class="text-muted-sm">Try sample URLs:</span>
+    <button type="button" class="btn btn-secondary btn-sm sample-url-btn" data-url="https://www.wikipedia.org/wiki/Cybersecurity">
+      Safe-Looking HTTPS
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm sample-url-btn" data-url="http://192.168.1.45/secure/login/verify">
+      IP-Based Host
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm sample-url-btn" data-url="http://paypal.com.verify-account-login.tk/signin@redirect//auth">
+      Brand Impersonation
+    </button>
+  </div>
+
+  <div id="phishingError" class="alert alert-error hidden"></div>
+
+  <div class="alert alert-info">
+    <i data-lucide="info" size="18" class="icon-shrink"></i>
+    <div>
+      <strong>Safety Guarantee &amp; Limitation:</strong> CyberGuard <strong>never visits, fetches, or executes</strong> submitted URLs.
+      Heuristic analysis inspects syntax and structural patterns only—it cannot guarantee that a URL is completely safe or definitively malicious.
+    </div>
+  </div>
+</section>
+
+<!-- Scan Result Card -->
+<section id="resultSection" class="card hidden">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title"><i data-lucide="file-warning" size="18" color="#06b6d4"></i> Heuristic Analysis Report</h3>
+      <p id="resultUrl" class="mono url-break"></p>
+    </div>
+    <span id="resultBadge" class="badge"></span>
+  </div>
+
+  <div class="flex-score-row">
+    <div>
+      <div class="label-upper">Risk Score</div>
+      <div id="resultScore" class="score-big">0 / 100</div>
+    </div>
+    <div class="flex-1-min">
+      <div class="text-muted-xs mb-8">Extracted Host: <span id="resultDomain" class="mono text-primary-inline"></span></div>
+      <div class="meter-track">
+        <div id="resultMeter" class="meter-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="section-subhead">Why This Score Was Assigned</h4>
+  <div id="findingsList" class="findings-list"></div>
+
+  <p id="resultDisclaimer" class="text-muted-xs mt-16"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/phishing.js') }}"></script>
+{% endblock %}
+
