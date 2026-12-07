@@ -123,6 +123,21 @@ Verify dependency integrity:
 - **Static Heuristics Only:** The Phishing URL Detector inspects URL syntax and structural patterns only. It does not perform live DNS lookups, WHOIS domain-age checks, SSL certificate inspection, or external threat-intelligence API queries.
 - **Multi-Part Country TLDs:** Without an external Public Suffix List, domains like `sub.domain.co.uk` count 4 dot-separated parts and may trigger the excessive-subdomain heuristic.
 - **Single-Node SQLite & In-Memory Rate Limiting:** SQLite and `memory://` rate-limit storage are suited for local and single-worker deployments. Multi-worker production deployments (e.g., multiple Gunicorn workers) should use PostgreSQL, set a persistent `SECRET_KEY`, and configure Redis-backed storage (`RATELIMIT_STORAGE_URI=redis://...`) for `Flask-Limiter`.
+- **Ephemeral Filesystem on Render:** Render's default filesystem is ephemeral, so SQLite data (`database/cyberguard.db`) will **not** persist across redeployments or container restarts.
+
+---
+
+## Deploying to Render (Demo / Portfolio)
+
+1. Push your repository to GitHub.
+2. In Render, create a new **Web Service** connected to your GitHub repository (or deploy using [render.yaml](render.yaml)).
+3. Configure the service settings:
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn --workers 1 --bind 0.0.0.0:$PORT run:app`
+   - **Environment Variables:**
+     - `SECRET_KEY`: Auto-generated (`generateValue: true` in `render.yaml`)
+     - `SESSION_COOKIE_SECURE`: `"true"`
+4. On startup, Flask automatically initializes a fresh SQLite database from `database/schema.sql`. Because Render's default filesystem is ephemeral, treat the SQLite database on Render as demonstration-only (use a managed PostgreSQL database if persistent storage is needed).
 
 ---
 
